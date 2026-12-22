@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payouts | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/dashboard.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body class="dash-body">
+<div class="dash">
+  <aside class="sidebar" aria-label="Dashboard">
+    <a href="admin-dashboard.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora <small>Admin</small></a>
+    <nav><div class="side-label">Overview</div><a href="admin-dashboard.html" class="side-link"><i class="ri-dashboard-line"></i>Dashboard<span class="badge"></span></a><a href="admin-reports.html" class="side-link"><i class="ri-bar-chart-box-line"></i>Reports<span class="badge"></span></a><div class="side-label">Management</div><a href="admin-users.html" class="side-link"><i class="ri-group-line"></i>Customers<span class="badge"></span></a><a href="admin-sellers.html" class="side-link"><i class="ri-store-2-line"></i>Sellers<span class="badge"></span></a><a href="admin-products.html" class="side-link"><i class="ri-box-3-line"></i>Products<span class="badge"></span></a><a href="admin-categories.html" class="side-link"><i class="ri-price-tag-3-line"></i>Categories<span class="badge"></span></a><a href="admin-orders.html" class="side-link"><i class="ri-shopping-cart-2-line"></i>Orders<span class="badge"></span></a><a href="admin-reviews.html" class="side-link"><i class="ri-star-smile-line"></i>Reviews<span class="badge"></span></a><div class="side-label">Finance</div><a href="admin-payouts.html" class="side-link active"><i class="ri-bank-card-line"></i>Payouts<span class="badge"></span></a><a href="admin-commission.html" class="side-link"><i class="ri-percent-line"></i>Commission<span class="badge"></span></a><div class="side-label">Content</div><a href="admin-banners.html" class="side-link"><i class="ri-image-2-line"></i>Banners<span class="badge"></span></a><a href="admin-settings.html" class="side-link"><i class="ri-settings-3-line"></i>Settings<span class="badge"></span></a></nav>
+    <div class="side-foot"><a href="admin-signin.html" class="side-link"><i class="ri-logout-box-r-line"></i>Sign out</a></div>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-top">
+      <button class="icon-btn menu-btn" data-sidebar-toggle aria-label="Open menu"><i class="ri-menu-2-line"></i></button>
+      <div class="dash-search"><i class="ri-search-line"></i><input type="search" placeholder="Search" aria-label="Search"></div>
+      <div class="dash-top-right">
+        <a href="index.html" class="icon-btn" aria-label="View marketplace" title="View marketplace"><i class="ri-global-line"></i></a>
+        <button class="icon-btn" aria-label="Notifications"><i class="ri-notification-3-line"></i><span class="count"></span></button>
+        <div class="dash-user"><span class="avatar"><i class="ri-user-3-line"></i></span><div><span class="sk sk-line w-90"></span><span class="sk sk-line w-60" style="height:8px"></span></div></div>
+      </div>
+    </header>
+    <main class="dash-content page-fade">
+<div class="dash-head"><div><h1>Payouts</h1><p>Review and send seller payouts.</p></div></div><div class="stat-grid" data-stagger><div class="stat"><div class="stat-top"><span>Pending requests</span><span class="stat-icon ic-amber"><i class="ri-time-line"></i></span></div><strong data-stat>&mdash;</strong><span class="trend"><i class="ri-time-line"></i> Waiting for data</span></div><div class="stat"><div class="stat-top"><span>Paid this month</span><span class="stat-icon ic-green"><i class="ri-checkbox-circle-line"></i></span></div><strong data-stat>&mdash;</strong><span class="trend"><i class="ri-time-line"></i> Waiting for data</span></div><div class="stat"><div class="stat-top"><span>Rejected</span><span class="stat-icon ic-blue"><i class="ri-close-circle-line"></i></span></div><strong data-stat>&mdash;</strong><span class="trend"><i class="ri-time-line"></i> Waiting for data</span></div><div class="stat"><div class="stat-top"><span>Total paid</span><span class="stat-icon ic-lime"><i class="ri-bank-line"></i></span></div><strong data-stat>&mdash;</strong><span class="trend"><i class="ri-time-line"></i> Waiting for data</span></div></div><div class="card">
+  <div class="toolbar"><div class="seg"><button type="button" class="active">All</button><button type="button">Pending</button><button type="button">Paid</button><button type="button">Rejected</button></div><div class="toolbar-right"><div class="table-search"><i class="ri-search-line"></i><input type="search" placeholder="Search payouts" aria-label="Search payouts"></div></div></div>
+  <div class="bulk-bar"><span><span data-selected>0</span> selected</span><button class="btn btn-glass btn-sm" type="button">Approve selected</button><button class="btn btn-glass btn-sm" type="button">Reject</button><span class="spacer"></span><button class="btn btn-glass btn-sm" type="button" data-clear-selection>Clear</button></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Payout ID</th><th>Seller</th><th>Amount</th><th>Bank account</th><th>Requested</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead><tbody><tr class="empty-row"><td colspan="8"><div class="list-empty"><i class="ri-bank-card-line"></i><strong>No payout requests</strong><span>Requests from sellers will show here.</span></div></td></tr></tbody></table></div>
+  <div class="table-foot"><span>Showing 0 results</span><div class="pager"><button disabled aria-label="Previous page"><i class="ri-arrow-left-s-line"></i></button><button disabled aria-label="Next page"><i class="ri-arrow-right-s-line"></i></button></div></div>
+</div>
+    </main>
+  </div>
+</div>
+<div class="overlay"></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true"><div class="modal-box sm">
+  <div class="modal-icon"><i class="ri-delete-bin-6-line"></i></div>
+  <h3>Are you sure?</h3><p class="muted" data-confirm-text>This item will be permanently removed.</p>
+  <div class="modal-foot"><button class="btn btn-outline" data-modal-close>Cancel</button><button class="btn btn-danger" data-confirm-yes>Yes, delete</button></div>
+</div></div>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

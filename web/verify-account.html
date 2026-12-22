@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify your account | Vendora</title>
+<meta name="description" content="Vendora — a multi-vendor marketplace for everything you love.">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/auth.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body>
+<main class="auth">
+  <aside class="auth-visual ">
+    <a href="index.html" class="logo"><span class="logo-mark">V</span>Vendora</a>
+    <div><h2>Everything you love, from sellers you trust.</h2><p>Sign in to track orders, save favourites and check out faster.</p><div class="auth-art"><img src="product-images/p1.svg" alt=""><img src="product-images/p15.svg" alt=""><img src="product-images/p8.svg" alt=""></div><ul class="auth-points"><li><i class="ri-check-line"></i>Buyer protection on every order</li><li><i class="ri-check-line"></i>Free delivery over Rs. 5,000</li><li><i class="ri-check-line"></i>Thousands of verified stores</li></ul></div>
+    <p style="font-size:13px;margin:0">© 2026 Vendora Marketplace</p>
+  </aside>
+  <section class="auth-form-wrap">
+    <div class="auth-top"><a href="index.html" class="back"><i class="ri-arrow-left-line"></i> Back to store</a><a href="index.html" class="logo"><span class="logo-mark">V</span>Vendora</a></div>
+    <form class="auth-form" id="verifyForm" action="verifyAccount" method="POST" novalidate>
+  <div class="success-icon" style="width:84px;height:84px;font-size:40px;margin:0 0 22px"><i class="ri-mail-check-line"></i></div>
+  <h1>Verify your email</h1>
+  <p>We've sent a 6-digit verification code to <strong id="verifyEmail" style="color:var(--ink)">your email</strong>. Enter it below to activate your account.</p>
+  <label class="option-label">Verification code</label>
+  <div class="code-inputs" id="otpBox"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"></div>
+  <small class="field-error" id="otpError" style="margin:-10px 0 16px">Enter the 6-digit code</small>
+  <input type="hidden" name="email" id="emailField">
+  <input type="hidden" name="code" id="codeField">
+  <button type="submit" class="btn btn-primary btn-lg btn-block" id="verifyBtn"><i class="ri-shield-check-line"></i> Verify account</button>
+  <p class="auth-switch">Didn't get the code? <a href="#" id="resendLink">Resend code</a> <span class="muted" id="resendTimer"></span></p>
+  <div class="auth-note"><i class="ri-information-line"></i><span>Check your spam folder if you can't find the email. The code expires in 15 minutes.</span></div>
+  <p class="auth-switch"><a href="signin.html"><i class="ri-arrow-left-line"></i> Back to sign in</a></p>
+</form>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var email = params.get('email') || '';
+  if (email) { document.getElementById('verifyEmail').textContent = email; }
+  document.getElementById('emailField').value = email;
+
+  var form = document.getElementById('verifyForm');
+  var inputs = form.querySelectorAll('#otpBox input');
+  var error = document.getElementById('otpError');
+  inputs[0].focus();
+
+  form.addEventListener('submit', function (e) {
+    var code = Array.prototype.map.call(inputs, function (i) { return i.value; }).join('');
+    if (!/^\d{6}$/.test(code)) {
+      e.preventDefault();
+      error.style.display = 'block';
+      inputs.forEach(function (i) { i.classList.add('invalid'); });
+      return;
+    }
+    document.getElementById('codeField').value = code;
+    var btn = document.getElementById('verifyBtn');
+    btn.innerHTML = '<i class="ri-loader-4-line spin"></i> Verifying…';
+  });
+  inputs.forEach(function (i) {
+    i.addEventListener('input', function () {
+      error.style.display = 'none';
+      inputs.forEach(function (x) { x.classList.remove('invalid'); });
+    });
+  });
+
+  var link = document.getElementById('resendLink');
+  var timer = document.getElementById('resendTimer');
+  var left = 0, t;
+  function tick() {
+    if (left <= 0) { clearInterval(t); timer.textContent = ''; link.style.pointerEvents = ''; link.style.opacity = ''; return; }
+    timer.textContent = '(' + left + 's)';
+    left--;
+  }
+  function startTimer() {
+    left = 60; link.style.pointerEvents = 'none'; link.style.opacity = '.5';
+    tick(); t = setInterval(tick, 1000);
+  }
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (window.VD_UI) { window.VD_UI.toast('A new code has been sent to your email', 'success'); }
+    startTimer();
+  });
+  startTimer();
+})();
+</script>
+  </section>
+</main>
+<script src="assets/Front%20End/js/data.js"></script>
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

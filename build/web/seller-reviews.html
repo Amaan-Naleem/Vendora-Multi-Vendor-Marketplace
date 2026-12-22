@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/dashboard.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body class="dash-body">
+<div class="dash">
+  <aside class="sidebar" aria-label="Dashboard">
+    <a href="seller-dashboard.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora <small>Seller</small></a>
+    <nav><div class="side-label">Main</div><a href="seller-dashboard.html" class="side-link"><i class="ri-dashboard-line"></i>Dashboard<span class="badge"></span></a><a href="seller-products.html" class="side-link"><i class="ri-box-3-line"></i>Products<span class="badge"></span></a><a href="seller-add-product.html" class="side-link"><i class="ri-add-box-line"></i>Add product<span class="badge"></span></a><a href="seller-orders.html" class="side-link"><i class="ri-shopping-cart-2-line"></i>Orders<span class="badge"></span></a><a href="seller-reviews.html" class="side-link active"><i class="ri-star-smile-line"></i>Reviews<span class="badge"></span></a><div class="side-label">Finance</div><a href="seller-earnings.html" class="side-link"><i class="ri-line-chart-line"></i>Earnings<span class="badge"></span></a><a href="seller-payouts.html" class="side-link"><i class="ri-bank-card-line"></i>Payouts<span class="badge"></span></a><div class="side-label">Store</div><a href="seller-messages.html" class="side-link"><i class="ri-chat-3-line"></i>Messages<span class="badge"></span></a><a href="seller-settings.html" class="side-link"><i class="ri-settings-3-line"></i>Settings<span class="badge"></span></a><a href="store.html" class="side-link"><i class="ri-external-link-line"></i>View my store<span class="badge"></span></a></nav>
+    <div class="side-foot"><div class="side-card"><h5>Your storefront</h5><p>See your store the way shoppers do.</p><a href="store.html" class="btn btn-accent btn-sm btn-block">Open storefront</a></div><a href="seller-signin.html" class="side-link"><i class="ri-logout-box-r-line"></i>Sign out</a></div>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-top">
+      <button class="icon-btn menu-btn" data-sidebar-toggle aria-label="Open menu"><i class="ri-menu-2-line"></i></button>
+      <div class="dash-search"><i class="ri-search-line"></i><input type="search" placeholder="Search" aria-label="Search"></div>
+      <div class="dash-top-right">
+        <a href="store.html" class="icon-btn" aria-label="View storefront" title="View storefront"><i class="ri-external-link-line"></i></a><a href="seller-messages.html" class="icon-btn" aria-label="Messages"><i class="ri-chat-3-line"></i></a>
+        <button class="icon-btn" aria-label="Notifications"><i class="ri-notification-3-line"></i><span class="count"></span></button>
+        <div class="dash-user"><span class="avatar"><i class="ri-user-3-line"></i></span><div><span class="sk sk-line w-90"></span><span class="sk sk-line w-60" style="height:8px"></span></div></div>
+      </div>
+    </header>
+    <main class="dash-content page-fade">
+
+<div class="dash-head"><div><h1>Reviews</h1><p>See what customers say about your products.</p></div></div>
+<div class="dash-grid" style="grid-template-columns:1fr 2fr">
+  <div class="card"><div class="card-title">Rating summary</div><div class="review-score" style="display:grid;gap:6px;margin-bottom:20px"><strong style="font-size:3rem;font-weight:800;letter-spacing:-.04em;line-height:1">&mdash;</strong><span class="rating-row"><i class="ri-star-line"></i><i class="ri-star-line"></i><i class="ri-star-line"></i><i class="ri-star-line"></i><i class="ri-star-line"></i></span><span class="muted" style="font-size:13px">0 reviews</span></div><div class="bars"><div class="bar-row"><span>5&#9733;</span><div class="bar"><span></span></div><span>0</span></div><div class="bar-row"><span>4&#9733;</span><div class="bar"><span></span></div><span>0</span></div><div class="bar-row"><span>3&#9733;</span><div class="bar"><span></span></div><span>0</span></div><div class="bar-row"><span>2&#9733;</span><div class="bar"><span></span></div><span>0</span></div><div class="bar-row"><span>1&#9733;</span><div class="bar"><span></span></div><span>0</span></div></div></div>
+  <div class="card"><div class="card-title">Latest reviews <select class="select" style="height:38px;width:auto;border-radius:99px;font-size:13px" aria-label="Sort reviews"><option>Newest first</option><option>Lowest rating</option><option>Highest rating</option></select></div><div class="review-list" data-slot="reviews"><div class="list-empty"><i class="ri-chat-quote-line"></i><strong>No reviews yet</strong><span>Customer reviews will show here.</span></div></div></div>
+</div>
+    </main>
+  </div>
+</div>
+<div class="overlay"></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true"><div class="modal-box sm">
+  <div class="modal-icon"><i class="ri-delete-bin-6-line"></i></div>
+  <h3>Are you sure?</h3><p class="muted" data-confirm-text>This item will be permanently removed.</p>
+  <div class="modal-foot"><button class="btn btn-outline" data-modal-close>Cancel</button><button class="btn btn-danger" data-confirm-yes>Yes, delete</button></div>
+</div></div>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

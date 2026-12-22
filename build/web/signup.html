@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body>
+<main class="auth page-fade">
+  <aside class="auth-visual ">
+    <a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a>
+    <div>
+      <div class="auth-shapes" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="tile t1"><i class="ri-shopping-bag-3-line"></i></span><span class="tile t2"><i class="ri-store-2-line"></i></span><span class="tile t3"><i class="ri-heart-3-line"></i></span></div>
+      <div class="auth-copy"><h2>Everything you love, from stores you trust.</h2><p>Sign in to follow orders, save favourites and check out faster.</p></div>
+    </div>
+    <p class="auth-foot">&copy; <span data-year>2026</span> Vendora</p>
+  </aside>
+  <section class="auth-form-wrap">
+    <div class="auth-top"><a href="index.html" class="back"><i class="ri-arrow-left-line"></i> Back to store</a><a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a></div>
+    <form class="auth-form" id="signupForm" novalidate onsubmit="return false;">
+      <h1 class="reveal">Create your account</h1><p class="reveal" style="--d:.06s">It only takes a minute.</p>
+
+      <div class="form-grid"><div class="field"><label for="fname">First name</label><input class="input" type="text" id="fname" name="fname" required autocomplete="given-name"></div><div class="field"><label for="lname">Last name</label><input class="input" type="text" id="lname" name="lname" required autocomplete="family-name"></div></div>
+      <div class="field"><label for="email">Email address</label><div class="input-icon"><i class="ri-mail-line"></i><input class="input" type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"></div></div>
+      <div class="field"><label for="phone">Phone number</label><div class="input-icon"><i class="ri-phone-line"></i><input class="input" type="tel" id="phone" name="phone" autocomplete="tel"></div></div>
+      <div class="field"><label for="password">Password</label><div class="input-icon"><i class="ri-lock-2-line"></i><input class="input" type="password" id="password" name="password" required autocomplete="new-password" minlength="8" data-strength="pwm"><button type="button" class="toggle-pass" aria-label="Show password"><i class="ri-eye-line"></i></button></div></div>
+      <div class="pw-meter" id="pwm" data-score="0"><span></span><span></span><span></span><span></span></div>
+      <div class="field"><label for="password2">Confirm password</label><div class="input-icon"><i class="ri-lock-2-line"></i><input class="input" type="password" id="password2" name="password2" required autocomplete="new-password"><button type="button" class="toggle-pass" aria-label="Show password"><i class="ri-eye-line"></i></button></div></div>
+      <label class="check"><input type="checkbox" name="agree" required> I agree to the&nbsp;<a href="terms.html">Terms</a>&nbsp;and&nbsp;<a href="privacy.html">Privacy policy</a></label>
+      <button type="submit" class="btn btn-primary btn-lg btn-block" onclick="signUp();">Create account <i class="ri-arrow-right-line"></i></button>
+      <div class="divider">or continue with</div>
+<div class="social-btns"><button type="button" class="btn btn-outline"><i class="ri-google-fill"></i> Google</button><button type="button" class="btn btn-outline"><i class="ri-facebook-circle-fill"></i> Facebook</button></div>
+      <p class="auth-switch">Already have an account? <a href="signin.html">Sign in</a></p>
+    </form>
+  </section>
+</main>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+<script src="assets/Back End/signup.js"></script>
+
+</body>
+</html>

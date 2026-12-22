@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order details | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/dashboard.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body class="dash-body">
+<div class="dash">
+  <aside class="sidebar" aria-label="Dashboard">
+    <a href="seller-dashboard.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora <small>Seller</small></a>
+    <nav><div class="side-label">Main</div><a href="seller-dashboard.html" class="side-link"><i class="ri-dashboard-line"></i>Dashboard<span class="badge"></span></a><a href="seller-products.html" class="side-link"><i class="ri-box-3-line"></i>Products<span class="badge"></span></a><a href="seller-add-product.html" class="side-link"><i class="ri-add-box-line"></i>Add product<span class="badge"></span></a><a href="seller-orders.html" class="side-link active"><i class="ri-shopping-cart-2-line"></i>Orders<span class="badge"></span></a><a href="seller-reviews.html" class="side-link"><i class="ri-star-smile-line"></i>Reviews<span class="badge"></span></a><div class="side-label">Finance</div><a href="seller-earnings.html" class="side-link"><i class="ri-line-chart-line"></i>Earnings<span class="badge"></span></a><a href="seller-payouts.html" class="side-link"><i class="ri-bank-card-line"></i>Payouts<span class="badge"></span></a><div class="side-label">Store</div><a href="seller-messages.html" class="side-link"><i class="ri-chat-3-line"></i>Messages<span class="badge"></span></a><a href="seller-settings.html" class="side-link"><i class="ri-settings-3-line"></i>Settings<span class="badge"></span></a><a href="store.html" class="side-link"><i class="ri-external-link-line"></i>View my store<span class="badge"></span></a></nav>
+    <div class="side-foot"><div class="side-card"><h5>Your storefront</h5><p>See your store the way shoppers do.</p><a href="store.html" class="btn btn-accent btn-sm btn-block">Open storefront</a></div><a href="seller-signin.html" class="side-link"><i class="ri-logout-box-r-line"></i>Sign out</a></div>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-top">
+      <button class="icon-btn menu-btn" data-sidebar-toggle aria-label="Open menu"><i class="ri-menu-2-line"></i></button>
+      <div class="dash-search"><i class="ri-search-line"></i><input type="search" placeholder="Search" aria-label="Search"></div>
+      <div class="dash-top-right">
+        <a href="store.html" class="icon-btn" aria-label="View storefront" title="View storefront"><i class="ri-external-link-line"></i></a><a href="seller-messages.html" class="icon-btn" aria-label="Messages"><i class="ri-chat-3-line"></i></a>
+        <button class="icon-btn" aria-label="Notifications"><i class="ri-notification-3-line"></i><span class="count"></span></button>
+        <div class="dash-user"><span class="avatar"><i class="ri-user-3-line"></i></span><div><span class="sk sk-line w-90"></span><span class="sk sk-line w-60" style="height:8px"></span></div></div>
+      </div>
+    </header>
+    <main class="dash-content page-fade">
+
+<div class="dash-head"><div><h1>Order <span data-field="orderNo">&mdash;</span></h1><p><a href="seller-orders.html" class="back"><i class="ri-arrow-left-line"></i> Back to orders</a></p></div><div class="dash-head-actions"><button class="btn btn-outline" type="button"><i class="ri-printer-line"></i> Print invoice</button></div></div>
+<div class="order-meta" style="grid-template-columns:repeat(3,1fr)"><div><span>Placed on</span><strong data-field="date">&mdash;</strong></div><div><span>Payment</span><strong data-field="payment">&mdash;</strong></div><div><span>Status</span><strong data-field="status">&mdash;</strong></div></div>
+<div class="dash-grid">
+  <div style="display:grid;gap:20px;align-content:start">
+    <div class="card"><h3>Items <span class="pill" data-field="status">&mdash;</span></h3><div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead><tbody><tr class="empty-row"><td colspan="4"><div class="list-empty"><i class="ri-shopping-bag-3-line"></i><strong>No items</strong></div></td></tr></tbody></table></div>
+      <div class="summary-rows" style="max-width:320px;margin:20px 0 0 auto"><div><span>Subtotal</span><strong data-sum="subtotal">&mdash;</strong></div><div><span>Shipping</span><strong data-sum="shipping">&mdash;</strong></div></div><div class="summary-total" style="max-width:320px;margin-left:auto"><span>Total</span><span data-sum="total">&mdash;</span></div></div>
+    <div class="card"><h3>Order timeline</h3><div class="timeline"><div class="tl-item"><span class="tl-dot"><i class="ri-file-list-3-line"></i></span><div><h5>Order placed</h5><p data-field="t0"></p></div></div><div class="tl-item"><span class="tl-dot"><i class="ri-secure-payment-line"></i></span><div><h5>Payment confirmed</h5><p data-field="t1"></p></div></div><div class="tl-item"><span class="tl-dot"><i class="ri-box-3-line"></i></span><div><h5>Packed</h5><p data-field="t2"></p></div></div><div class="tl-item"><span class="tl-dot"><i class="ri-truck-line"></i></span><div><h5>Shipped</h5><p data-field="t3"></p></div></div><div class="tl-item"><span class="tl-dot"><i class="ri-home-smile-line"></i></span><div><h5>Delivered</h5><p data-field="t4"></p></div></div></div></div>
+  </div>
+  <div style="display:grid;gap:20px;align-content:start">
+    <div class="card"><h3>Customer</h3><div class="cell-product"><span class="avatar"><i class="ri-user-3-line"></i></span><div style="gap:8px"><span class="sk sk-line" style="width:120px"></span><span class="sk sk-line" style="width:160px;height:8px"></span></div></div><div class="pdp-block" style="margin-top:18px"><span class="label">Shipping address</span><address style="font-style:normal;color:var(--muted);line-height:1.7" data-field="address"></address></div></div>
+    <form class="card" data-ui-only><h3>Update status</h3><div style="display:grid;gap:16px"><div class="field"><label for="ostatus">Status</label><select class="select" id="ostatus" name="ostatus"><option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select></div><div class="field"><label for="tracking">Tracking number</label><input class="input" type="text" id="tracking" name="tracking"></div><div class="field"><label for="note">Note to customer (optional)</label><textarea class="textarea" id="note" name="note"></textarea></div></div><button class="btn btn-primary btn-block" type="submit" style="margin-top:18px">Update order</button></form>
+  </div>
+</div>
+    </main>
+  </div>
+</div>
+<div class="overlay"></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true"><div class="modal-box sm">
+  <div class="modal-icon"><i class="ri-delete-bin-6-line"></i></div>
+  <h3>Are you sure?</h3><p class="muted" data-confirm-text>This item will be permanently removed.</p>
+  <div class="modal-foot"><button class="btn btn-outline" data-modal-close>Cancel</button><button class="btn btn-danger" data-confirm-yes>Yes, delete</button></div>
+</div></div>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

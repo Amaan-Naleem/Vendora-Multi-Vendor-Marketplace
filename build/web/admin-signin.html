@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin sign in | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body>
+<main class="auth page-fade">
+  <aside class="auth-visual admin">
+    <a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a>
+    <div>
+      <div class="auth-shapes" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="tile t1"><i class="ri-shield-keyhole-line"></i></span><span class="tile t2"><i class="ri-dashboard-line"></i></span><span class="tile t3"><i class="ri-bar-chart-box-line"></i></span></div>
+      <div class="auth-copy"><h2>Vendora control centre</h2><p>Manage the marketplace securely.</p></div>
+    </div>
+    <p class="auth-foot">&copy; <span data-year>2026</span> Vendora</p>
+  </aside>
+  <section class="auth-form-wrap">
+    <div class="auth-top"><a href="index.html" class="back"><i class="ri-arrow-left-line"></i> Back to store</a><a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a></div>
+    <form class="auth-form" data-ui-only novalidate>
+      <h1 class="reveal">Admin sign in</h1><p class="reveal" style="--d:.06s">Authorised staff only.</p>
+
+      <div class="field"><label for="email">Admin email</label><div class="input-icon"><i class="ri-shield-user-line"></i><input class="input" type="email" id="email" name="email" placeholder="admin@example.com" required autocomplete="email"></div></div>
+      <div class="field"><label for="password">Password</label><div class="input-icon"><i class="ri-lock-2-line"></i><input class="input" type="password" id="password" name="password" required autocomplete="current-password"><button type="button" class="toggle-pass" aria-label="Show password"><i class="ri-eye-line"></i></button></div></div>
+      <div class="auth-options"><label class="check"><input type="checkbox" name="trust"> Trust this device</label></div>
+      <button type="submit" class="btn btn-dark btn-lg btn-block"><i class="ri-lock-2-line"></i> Secure sign in</button>
+    </form>
+  </section>
+</main>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

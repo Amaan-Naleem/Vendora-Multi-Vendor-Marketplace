@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payouts | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/dashboard.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body class="dash-body">
+<div class="dash">
+  <aside class="sidebar" aria-label="Dashboard">
+    <a href="seller-dashboard.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora <small>Seller</small></a>
+    <nav><div class="side-label">Main</div><a href="seller-dashboard.html" class="side-link"><i class="ri-dashboard-line"></i>Dashboard<span class="badge"></span></a><a href="seller-products.html" class="side-link"><i class="ri-box-3-line"></i>Products<span class="badge"></span></a><a href="seller-add-product.html" class="side-link"><i class="ri-add-box-line"></i>Add product<span class="badge"></span></a><a href="seller-orders.html" class="side-link"><i class="ri-shopping-cart-2-line"></i>Orders<span class="badge"></span></a><a href="seller-reviews.html" class="side-link"><i class="ri-star-smile-line"></i>Reviews<span class="badge"></span></a><div class="side-label">Finance</div><a href="seller-earnings.html" class="side-link"><i class="ri-line-chart-line"></i>Earnings<span class="badge"></span></a><a href="seller-payouts.html" class="side-link active"><i class="ri-bank-card-line"></i>Payouts<span class="badge"></span></a><div class="side-label">Store</div><a href="seller-messages.html" class="side-link"><i class="ri-chat-3-line"></i>Messages<span class="badge"></span></a><a href="seller-settings.html" class="side-link"><i class="ri-settings-3-line"></i>Settings<span class="badge"></span></a><a href="store.html" class="side-link"><i class="ri-external-link-line"></i>View my store<span class="badge"></span></a></nav>
+    <div class="side-foot"><div class="side-card"><h5>Your storefront</h5><p>See your store the way shoppers do.</p><a href="store.html" class="btn btn-accent btn-sm btn-block">Open storefront</a></div><a href="seller-signin.html" class="side-link"><i class="ri-logout-box-r-line"></i>Sign out</a></div>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-top">
+      <button class="icon-btn menu-btn" data-sidebar-toggle aria-label="Open menu"><i class="ri-menu-2-line"></i></button>
+      <div class="dash-search"><i class="ri-search-line"></i><input type="search" placeholder="Search" aria-label="Search"></div>
+      <div class="dash-top-right">
+        <a href="store.html" class="icon-btn" aria-label="View storefront" title="View storefront"><i class="ri-external-link-line"></i></a><a href="seller-messages.html" class="icon-btn" aria-label="Messages"><i class="ri-chat-3-line"></i></a>
+        <button class="icon-btn" aria-label="Notifications"><i class="ri-notification-3-line"></i><span class="count"></span></button>
+        <div class="dash-user"><span class="avatar"><i class="ri-user-3-line"></i></span><div><span class="sk sk-line w-90"></span><span class="sk sk-line w-60" style="height:8px"></span></div></div>
+      </div>
+    </header>
+    <main class="dash-content page-fade">
+
+<div class="dash-head"><div><h1>Payouts</h1><p>Withdraw your earnings to your bank account.</p></div></div>
+<div class="dash-grid">
+  <div class="card balance-card"><span class="muted">Available balance</span><span class="balance-amount" data-field="balance">&mdash;</span><span class="muted" style="font-size:13.5px">Pending: <span data-field="pending">&mdash;</span></span><div><button class="btn btn-accent" type="button" data-modal="payoutModal"><i class="ri-bank-line"></i> Request payout</button></div></div>
+  <div class="card"><div class="card-title">Payout methods <button class="btn btn-outline btn-sm" type="button" data-modal="methodModal"><i class="ri-add-line"></i> Add method</button></div><div data-slot="payout-methods"><div class="list-empty"><i class="ri-bank-card-line"></i><strong>No payout method</strong><span>Add a bank account to receive payouts.</span></div></div></div>
+</div>
+<div class="card"><div class="card-title">Payout history</div><div class="table-wrap"><table class="table"><thead><tr><th>Payout ID</th><th>Date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody><tr class="empty-row"><td colspan="5"><div class="list-empty"><i class="ri-history-line"></i><strong>No payouts yet</strong></div></td></tr></tbody></table></div></div>
+    </main>
+  </div>
+</div>
+<div class="overlay"></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true"><div class="modal-box sm">
+  <div class="modal-icon"><i class="ri-delete-bin-6-line"></i></div>
+  <h3>Are you sure?</h3><p class="muted" data-confirm-text>This item will be permanently removed.</p>
+  <div class="modal-foot"><button class="btn btn-outline" data-modal-close>Cancel</button><button class="btn btn-danger" data-confirm-yes>Yes, delete</button></div>
+</div></div>
+<div class="modal" id="payoutModal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-head"><h3>Request payout</h3><button class="icon-btn" data-modal-close aria-label="Close"><i class="ri-close-line"></i></button></div>
+<form data-ui-only style="display:grid;gap:16px"><div class="field"><label for="pamount">Amount</label><div class="input-prefix"><span>Rs.</span><input class="input" type="number" id="pamount" name="pamount" required></div></div><div class="field"><label for="pmethod">Payout method</label><select class="select" id="pmethod" name="pmethod" required><option>Select a method</option></select></div><div class="modal-foot" style="margin-top:4px"><button class="btn btn-outline" type="button" data-modal-close>Cancel</button><button class="btn btn-primary" type="submit">Request payout</button></div></form></div></div>
+<div class="modal" id="methodModal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-head"><h3>Add payout method</h3><button class="icon-btn" data-modal-close aria-label="Close"><i class="ri-close-line"></i></button></div>
+<form data-ui-only><div class="form-grid"><div class="field"><label for="bank">Bank name</label><input class="input" type="text" id="bank" name="bank" required></div><div class="field"><label for="branch">Branch</label><input class="input" type="text" id="branch" name="branch"></div><div class="field"><label for="holder">Account holder</label><input class="input" type="text" id="holder" name="holder" required></div><div class="field"><label for="accno">Account number</label><input class="input" type="text" id="accno" name="accno" required></div></div><div class="modal-foot"><button class="btn btn-outline" type="button" data-modal-close>Cancel</button><button class="btn btn-primary" type="submit">Save method</button></div></form></div></div>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

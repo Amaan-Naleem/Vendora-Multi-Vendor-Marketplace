@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Become a seller | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body>
+<main class="auth page-fade">
+  <aside class="auth-visual alt">
+    <a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a>
+    <div>
+      <div class="auth-shapes" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="tile t1"><i class="ri-store-2-line"></i></span><span class="tile t2"><i class="ri-line-chart-line"></i></span><span class="tile t3"><i class="ri-box-3-line"></i></span></div>
+      <div class="auth-copy"><h2>Grow your business with Vendora.</h2><p>Manage products, orders and payouts from one place.</p></div>
+    </div>
+    <p class="auth-foot">&copy; <span data-year>2026</span> Vendora</p>
+  </aside>
+  <section class="auth-form-wrap">
+    <div class="auth-top"><a href="index.html" class="back"><i class="ri-arrow-left-line"></i> Back to store</a><a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a></div>
+    <form class="auth-form" data-ui-only novalidate>
+      <h1 class="reveal">Open your store</h1><p class="reveal" style="--d:.06s">Tell us about you and your business.</p>
+
+      <div class="form-grid"><div class="field"><label for="name">Full name</label><input class="input" type="text" id="name" name="name" required autocomplete="name"></div><div class="field"><label for="phone">Phone</label><input class="input" type="tel" id="phone" name="phone" required autocomplete="tel"></div></div>
+      <div class="field"><label for="email">Business email</label><div class="input-icon"><i class="ri-mail-line"></i><input class="input" type="email" id="email" name="email" placeholder="you@business.com" required autocomplete="email"></div></div>
+      <div class="field"><label for="password">Password</label><div class="input-icon"><i class="ri-lock-2-line"></i><input class="input" type="password" id="password" name="password" required autocomplete="new-password" minlength="8" data-strength="pwm"><button type="button" class="toggle-pass" aria-label="Show password"><i class="ri-eye-line"></i></button></div></div>
+      <div class="pw-meter" id="pwm" data-score="0"><span></span><span></span><span></span><span></span></div>
+      <div class="form-grid"><div class="field"><label for="store">Store name</label><input class="input" type="text" id="store" name="store" required></div><div class="field"><label for="category">Main category</label><select class="select" id="category" name="category" required><option value="">Select</option></select></div><div class="field"><label for="city">City</label><input class="input" type="text" id="city" name="city" required autocomplete="address-level2"></div><div class="field"><label for="brn">Business reg. no. (optional)</label><input class="input" type="text" id="brn" name="brn"></div></div>
+      <label class="check"><input type="checkbox" name="agree" required> I agree to the&nbsp;<a href="terms.html">Seller terms</a></label>
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Submit application <i class="ri-arrow-right-line"></i></button>
+      <p class="auth-switch">Already selling? <a href="seller-signin.html">Seller sign in</a></p>
+    </form>
+  </section>
+</main>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

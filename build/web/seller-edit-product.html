@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit product | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/dashboard.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body class="dash-body">
+<div class="dash">
+  <aside class="sidebar" aria-label="Dashboard">
+    <a href="seller-dashboard.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora <small>Seller</small></a>
+    <nav><div class="side-label">Main</div><a href="seller-dashboard.html" class="side-link"><i class="ri-dashboard-line"></i>Dashboard<span class="badge"></span></a><a href="seller-products.html" class="side-link active"><i class="ri-box-3-line"></i>Products<span class="badge"></span></a><a href="seller-add-product.html" class="side-link"><i class="ri-add-box-line"></i>Add product<span class="badge"></span></a><a href="seller-orders.html" class="side-link"><i class="ri-shopping-cart-2-line"></i>Orders<span class="badge"></span></a><a href="seller-reviews.html" class="side-link"><i class="ri-star-smile-line"></i>Reviews<span class="badge"></span></a><div class="side-label">Finance</div><a href="seller-earnings.html" class="side-link"><i class="ri-line-chart-line"></i>Earnings<span class="badge"></span></a><a href="seller-payouts.html" class="side-link"><i class="ri-bank-card-line"></i>Payouts<span class="badge"></span></a><div class="side-label">Store</div><a href="seller-messages.html" class="side-link"><i class="ri-chat-3-line"></i>Messages<span class="badge"></span></a><a href="seller-settings.html" class="side-link"><i class="ri-settings-3-line"></i>Settings<span class="badge"></span></a><a href="store.html" class="side-link"><i class="ri-external-link-line"></i>View my store<span class="badge"></span></a></nav>
+    <div class="side-foot"><div class="side-card"><h5>Your storefront</h5><p>See your store the way shoppers do.</p><a href="store.html" class="btn btn-accent btn-sm btn-block">Open storefront</a></div><a href="seller-signin.html" class="side-link"><i class="ri-logout-box-r-line"></i>Sign out</a></div>
+  </aside>
+  <div class="dash-main">
+    <header class="dash-top">
+      <button class="icon-btn menu-btn" data-sidebar-toggle aria-label="Open menu"><i class="ri-menu-2-line"></i></button>
+      <div class="dash-search"><i class="ri-search-line"></i><input type="search" placeholder="Search" aria-label="Search"></div>
+      <div class="dash-top-right">
+        <a href="store.html" class="icon-btn" aria-label="View storefront" title="View storefront"><i class="ri-external-link-line"></i></a><a href="seller-messages.html" class="icon-btn" aria-label="Messages"><i class="ri-chat-3-line"></i></a>
+        <button class="icon-btn" aria-label="Notifications"><i class="ri-notification-3-line"></i><span class="count"></span></button>
+        <div class="dash-user"><span class="avatar"><i class="ri-user-3-line"></i></span><div><span class="sk sk-line w-90"></span><span class="sk sk-line w-60" style="height:8px"></span></div></div>
+      </div>
+    </header>
+    <main class="dash-content page-fade">
+
+<div class="dash-head"><div><h1>Edit product</h1><p><a href="seller-products.html" class="back"><i class="ri-arrow-left-line"></i> Back to products</a></p></div><div class="dash-head-actions"><button class="btn btn-outline" type="button" data-confirm="This product will be permanently deleted." style="color:var(--danger)"><i class="ri-delete-bin-line"></i> Delete</button><button class="btn btn-primary" type="submit" form="productForm">Save changes</button></div></div>
+<form class="form-layout" id="productForm" data-ui-only>
+  <div>
+    <div class="card"><h3>Basic information</h3><div class="form-grid"><div class="field full"><label for="pname">Product name</label><input class="input" type="text" id="pname" name="pname" required></div><div class="field"><label for="pcat">Category</label><select class="select" id="pcat" name="pcat" required><option>Select a category</option></select></div><div class="field"><label for="pbrand">Brand</label><input class="input" type="text" id="pbrand" name="pbrand"></div><div class="field full"><label for="pdesc">Description</label><textarea class="textarea" id="pdesc" name="pdesc"></textarea></div></div></div>
+    <div class="card"><h3>Product images</h3><label class="dropzone"><input type="file" accept="image/*" multiple><i class="ri-image-add-line"></i><strong>Click or drag images here</strong><span>PNG, JPG or WEBP</span></label><div class="previews"></div></div>
+    <div class="card"><h3>Pricing</h3><div class="form-grid" style="grid-template-columns:repeat(3,1fr)"><div class="field"><label for="price">Price</label><div class="input-prefix"><span>Rs.</span><input class="input" type="number" id="price" name="price" required></div></div><div class="field"><label for="cprice">Compare-at price</label><div class="input-prefix"><span>Rs.</span><input class="input" type="number" id="cprice" name="cprice"></div></div><div class="field"><label for="cost">Cost per item</label><div class="input-prefix"><span>Rs.</span><input class="input" type="number" id="cost" name="cost"></div><span class="field-hint">Customers won't see this</span></div></div></div>
+    <div class="card"><h3>Inventory</h3><div class="form-grid" style="grid-template-columns:repeat(3,1fr)"><div class="field"><label for="sku">SKU</label><input class="input" type="text" id="sku" name="sku"></div><div class="field"><label for="stock">Stock quantity</label><input class="input" type="number" id="stock" name="stock"></div><div class="field"><label for="lowstock">Low stock alert</label><input class="input" type="number" id="lowstock" name="lowstock"></div></div></div>
+    <div class="card"><h3>Variants <button type="button" class="btn btn-outline btn-sm" data-add-variant="variantList"><i class="ri-add-line"></i> Add variant</button></h3><div class="variant-list" id="variantList"></div><p class="field-hint" style="margin-top:10px">Add options such as size or colour.</p></div>
+    <div class="card"><h3>Shipping</h3><div class="form-grid" style="grid-template-columns:repeat(3,1fr)"><div class="field"><label for="weight">Weight (kg)</label><input class="input" type="number" id="weight" name="weight"></div><div class="field"><label for="dims">Dimensions (cm)</label><input class="input" type="text" id="dims" name="dims" placeholder="L × W × H"></div><div class="field"><label for="ships">Ships within</label><select class="select" id="ships" name="ships"><option>1–2 days</option><option>3–5 days</option><option>1 week</option></select></div></div></div>
+  </div>
+  <div class="sticky">
+    <div class="card"><h3>Status</h3><div class="field"><label for="pstatus">Product status</label><select class="select" id="pstatus" name="pstatus"><option>Active</option><option>Draft</option><option>Hidden</option></select></div><div class="pref-row" style="padding-bottom:0"><div><h5>Featured</h5><p>Show on your store's front page.</p></div><label class="switch"><input type="checkbox" name="featured" aria-label="Featured"><span></span></label></div></div>
+    <div class="card"><h3>Tags</h3><div class="tag-input"><input placeholder="Type and press Enter" aria-label="Add tag"></div></div>
+    <div class="card"><h3>Preview</h3><div class="product-card is-skeleton"><div class="pc-media"></div><div class="pc-body"><div class="sk sk-line w-40"></div><div class="sk sk-line lg w-90"></div><div class="sk sk-line lg w-50"></div></div></div></div>
+  </div>
+</form>
+<template id="tpl-variant"><div class="variant"><input class="input" placeholder="Option (e.g. Size)" aria-label="Option name"><input class="input" placeholder="Value (e.g. M)" aria-label="Option value"><input class="input" type="number" placeholder="Stock" aria-label="Stock"><button type="button" class="icon-btn" data-remove aria-label="Remove variant"><i class="ri-close-line"></i></button></div></template>
+    </main>
+  </div>
+</div>
+<div class="overlay"></div>
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true"><div class="modal-box sm">
+  <div class="modal-icon"><i class="ri-delete-bin-6-line"></i></div>
+  <h3>Are you sure?</h3><p class="muted" data-confirm-text>This item will be permanently removed.</p>
+  <div class="modal-foot"><button class="btn btn-outline" data-modal-close>Cancel</button><button class="btn btn-danger" data-confirm-yes>Yes, delete</button></div>
+</div></div>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

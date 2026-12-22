@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Addresses | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu"><i class="ri-menu-line"></i></button>
+    <a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a>
+    <nav class="main-nav" aria-label="Main"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">Help</a></nav>
+    <form class="header-search" action="search.html" role="search">
+      <i class="ri-search-line"></i>
+      <input type="search" name="q" placeholder="Search products and stores" aria-label="Search">
+      <kbd>/</kbd>
+    </form>
+    <div class="header-actions">
+      <a href="signin.html" class="icon-btn" aria-label="Account"><i class="ri-user-3-line"></i></a>
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist"><i class="ri-heart-3-line"></i><span class="count" data-wish-count></span></a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart"><i class="ri-shopping-bag-3-line"></i><span class="count" data-cart-count></span></a>
+      <a href="seller-signup.html" class="btn btn-dark btn-sm">Sell on Vendora</a>
+    </div>
+  </div>
+</header>
+<aside class="drawer" aria-label="Menu">
+  <div class="drawer-head"><a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a><button class="icon-btn" data-close-drawer aria-label="Close menu"><i class="ri-close-line"></i></button></div>
+  <form class="header-search" action="search.html" role="search" style="display:block;max-width:none;margin:0"><i class="ri-search-line"></i><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+  <nav><a href="index.html"><i class="ri-home-5-line"></i>Home</a><a href="shop.html"><i class="ri-store-3-line"></i>Shop</a><a href="categories.html"><i class="ri-apps-2-line"></i>Categories</a><a href="about.html"><i class="ri-information-line"></i>About</a><a href="contact.html"><i class="ri-mail-line"></i>Contact</a><a href="faq.html"><i class="ri-question-line"></i>Help</a><a href="orders.html"><i class="ri-file-list-3-line"></i>My orders</a><a href="wishlist.html"><i class="ri-heart-3-line"></i>Wishlist</a></nav>
+  <div class="drawer-foot"><a href="signin.html" class="btn btn-outline btn-block">Sign in</a><a href="seller-signup.html" class="btn btn-primary btn-block">Sell on Vendora</a></div>
+</aside>
+<main class="page-fade">
+<section class="page-hero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="ri-arrow-right-s-line"></i><a href="profile.html">Account</a><i class="ri-arrow-right-s-line"></i><span aria-current="page">Addresses</span></nav><h1 class="reveal">Addresses</h1></div></section>
+<section class="section-sm" style="padding-top:0"><div class="container account-layout">
+<aside class="panel account-side">
+  <div class="account-user"><span class="avatar"><i class="ri-user-3-line"></i></span><div><strong data-user-name></strong><small class="muted" data-user-email></small></div></div>
+  <nav class="account-nav" aria-label="Account"><a href="profile.html"><i class="ri-user-3-line"></i>Profile</a><a href="orders.html"><i class="ri-file-list-3-line"></i>Orders</a><a href="wishlist.html"><i class="ri-heart-3-line"></i>Wishlist</a><a href="addresses.html" class="active"><i class="ri-map-pin-line"></i>Addresses</a><a href="messages.html"><i class="ri-chat-3-line"></i>Messages</a><a href="notifications.html"><i class="ri-notification-3-line"></i>Notifications</a><span class="sep"></span><a href="signin.html"><i class="ri-logout-box-r-line"></i>Sign out</a></nav>
+</aside>
+<div class="account-main">
+
+<div class="account-title"><h2>Saved addresses</h2><button class="btn btn-primary" type="button" data-modal="addressModal"><i class="ri-add-line"></i> Add address</button></div>
+<div class="address-grid" id="addressList" data-slot="addresses"><button class="add-tile" type="button" data-modal="addressModal"><i class="ri-add-circle-line"></i>Add a new address</button></div>
+<template id="tpl-address"><div class="panel" style="display:grid;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><h4 data-field="label"></h4><span class="pill pill-success" data-field="default"></span></div><address style="font-style:normal;color:var(--muted);line-height:1.7" data-field="address"></address><div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-outline btn-sm" type="button" data-modal="addressModal">Edit</button><button class="btn btn-ghost btn-sm" type="button">Set as default</button></div></div></template>
+</div>
+</div></section>
+<div class="modal" id="addressModal" role="dialog" aria-modal="true"><div class="modal-box">
+  <div class="modal-head"><h3>Address details</h3><button class="icon-btn" data-modal-close aria-label="Close"><i class="ri-close-line"></i></button></div>
+  <form data-ui-only><div class="form-grid"><div class="field"><label for="aname">Full name</label><input class="input" type="text" id="aname" name="aname" required autocomplete="name"></div><div class="field"><label for="aphone">Phone</label><input class="input" type="tel" id="aphone" name="aphone" required autocomplete="tel"></div><div class="full"><div class="field"><label for="aaddr">Address</label><input class="input" type="text" id="aaddr" name="aaddr" required autocomplete="street-address"></div></div><div class="field"><label for="acity">City</label><input class="input" type="text" id="acity" name="acity" required autocomplete="address-level2"></div><div class="field"><label for="apostal">Postal code</label><input class="input" type="text" id="apostal" name="apostal" required autocomplete="postal-code"></div>
+  <div class="field full"><label for="alabel">Label</label><select class="select" id="alabel" name="alabel"><option>Home</option><option>Work</option><option>Other</option></select></div><label class="check full"><input type="checkbox" name="adefault"> Set as default address</label></div>
+  <div class="modal-foot"><button class="btn btn-outline" type="button" data-modal-close>Cancel</button><button class="btn btn-primary" type="submit">Save address</button></div></form>
+</div></div>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a><p>A marketplace for independent sellers and the people who shop with them.</p>
+        <div class="socials"><a href="#" aria-label="Facebook"><i class="ri-facebook-fill"></i></a><a href="#" aria-label="Instagram"><i class="ri-instagram-line"></i></a><a href="#" aria-label="X"><i class="ri-twitter-x-line"></i></a><a href="#" aria-label="YouTube"><i class="ri-youtube-fill"></i></a></div>
+      </div>
+      <div><h5>Shop</h5><ul><li><a class="link-u" href="shop.html">All products</a></li><li><a class="link-u" href="categories.html">Categories</a></li><li><a class="link-u" href="search.html">Search</a></li><li><a class="link-u" href="wishlist.html">Wishlist</a></li></ul></div>
+      <div><h5>Account</h5><ul><li><a class="link-u" href="signin.html">Sign in</a></li><li><a class="link-u" href="signup.html">Create account</a></li><li><a class="link-u" href="orders.html">My orders</a></li><li><a class="link-u" href="profile.html">Profile</a></li></ul></div>
+      <div><h5>Sell</h5><ul><li><a class="link-u" href="seller-signup.html">Become a seller</a></li><li><a class="link-u" href="seller-signin.html">Seller centre</a></li><li><a class="link-u" href="admin-signin.html">Admin</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a class="link-u" href="faq.html">Help centre</a></li><li><a class="link-u" href="contact.html">Contact us</a></li><li><a class="link-u" href="return-policy.html">Returns &amp; refunds</a></li><li><a class="link-u" href="terms.html">Terms</a></li><li><a class="link-u" href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">Vendora</div>
+    <div class="footer-bottom"><p>&copy; <span data-year>2026</span> Vendora. All rights reserved.</p><nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="return-policy.html">Returns</a></nav></div>
+  </div>
+</footer>
+<div class="overlay"></div>
+<button class="to-top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>

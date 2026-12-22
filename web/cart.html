@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | Vendora</title>
+<meta name="theme-color" content="#12201B">
+<link rel="icon" href="assets/Front%20End/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/Front%20End/css/fonts.css">
+<link rel="stylesheet" href="assets/Front%20End/css/remixicon.css">
+<link rel="stylesheet" href="assets/Front%20End/css/style.css">
+<link rel="stylesheet" href="assets/Front%20End/css/theme.css">
+<link rel="stylesheet" href="assets/Front%20End/css/motion.css">
+</head>
+<body>
+<div class="progress-bar" aria-hidden="true"></div>
+<header class="header">
+  <div class="container header-inner">
+    <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu"><i class="ri-menu-line"></i></button>
+    <a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a>
+    <nav class="main-nav" aria-label="Main"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">Help</a></nav>
+    <form class="header-search" action="search.html" role="search">
+      <i class="ri-search-line"></i>
+      <input type="search" name="q" placeholder="Search products and stores" aria-label="Search">
+      <kbd>/</kbd>
+    </form>
+    <div class="header-actions">
+      <a href="signin.html" class="icon-btn" aria-label="Account"><i class="ri-user-3-line"></i></a>
+      <a href="wishlist.html" class="icon-btn" aria-label="Wishlist"><i class="ri-heart-3-line"></i><span class="count" data-wish-count></span></a>
+      <a href="cart.html" class="icon-btn" aria-label="Cart"><i class="ri-shopping-bag-3-line"></i><span class="count" data-cart-count></span></a>
+      <a href="seller-signup.html" class="btn btn-dark btn-sm">Sell on Vendora</a>
+    </div>
+  </div>
+</header>
+<aside class="drawer" aria-label="Menu">
+  <div class="drawer-head"><a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a><button class="icon-btn" data-close-drawer aria-label="Close menu"><i class="ri-close-line"></i></button></div>
+  <form class="header-search" action="search.html" role="search" style="display:block;max-width:none;margin:0"><i class="ri-search-line"></i><input type="search" name="q" placeholder="Search" aria-label="Search"></form>
+  <nav><a href="index.html"><i class="ri-home-5-line"></i>Home</a><a href="shop.html"><i class="ri-store-3-line"></i>Shop</a><a href="categories.html"><i class="ri-apps-2-line"></i>Categories</a><a href="about.html"><i class="ri-information-line"></i>About</a><a href="contact.html"><i class="ri-mail-line"></i>Contact</a><a href="faq.html"><i class="ri-question-line"></i>Help</a><a href="orders.html"><i class="ri-file-list-3-line"></i>My orders</a><a href="wishlist.html"><i class="ri-heart-3-line"></i>Wishlist</a></nav>
+  <div class="drawer-foot"><a href="signin.html" class="btn btn-outline btn-block">Sign in</a><a href="seller-signup.html" class="btn btn-primary btn-block">Sell on Vendora</a></div>
+</aside>
+<main class="page-fade">
+<section class="page-hero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i class="ri-arrow-right-s-line"></i><span aria-current="page">Cart</span></nav><h1 class="reveal">Shopping cart</h1></div></section>
+<section class="section-sm" style="padding-top:8px"><div class="container cart-layout">
+  <div class="panel"><div class="panel-head"><h3>Items</h3><span class="muted" data-cart-items-count></span></div>
+    <div class="cart-lines" id="cartLines" data-slot="cart-lines"><div class="empty "><span class="empty-ic"><i class="ri-shopping-bag-3-line"></i></span><h3>Your cart is empty</h3><p>Products you add to your cart will show here.</p><a href="shop.html" class="btn btn-primary">Continue shopping <i class="ri-arrow-right-line"></i></a></div></div>
+  </div>
+  <aside class="panel summary">
+    <h3 style="margin-bottom:20px">Order summary</h3>
+    <div class="summary-rows"><div><span>Subtotal</span><strong data-sum="subtotal">&mdash;</strong></div><div><span>Shipping</span><strong data-sum="shipping">&mdash;</strong></div><div><span>Discount</span><strong data-sum="discount">&mdash;</strong></div></div>
+    <form class="coupon" data-ui-only><input class="input" name="coupon" placeholder="Coupon code" aria-label="Coupon code"><button class="btn btn-outline" type="submit">Apply</button></form>
+    <div class="summary-total" style="margin-top:0"><span>Total</span><span data-sum="total">&mdash;</span></div>
+    <a href="checkout.html" class="btn btn-primary btn-lg btn-block" style="margin-top:22px">Checkout <i class="ri-arrow-right-line"></i></a>
+    <p class="secure-note"><i class="ri-lock-2-line"></i> Secure checkout</p>
+  </aside>
+</div></section>
+<template id="tpl-cart-line">
+  <div class="cart-line" style="display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)">
+    <span class="thumb" style="width:96px;height:110px;border-radius:16px;background:var(--bg-2);overflow:hidden"><img data-field="image" alt="" style="width:100%;height:100%;object-fit:cover"></span>
+    <div style="display:grid;gap:6px"><span class="pc-store" data-field="store"></span><a href="product.html" class="pc-title" data-field="title"></a><span class="muted" style="font-size:13px" data-field="variant"></span>
+      <div class="qty" style="height:40px;width:max-content;margin-top:6px"><button type="button" data-step="-" aria-label="Decrease"><i class="ri-subtract-line"></i></button><input type="number" value="1" min="1" data-field="qty" aria-label="Quantity"><button type="button" data-step="+" aria-label="Increase"><i class="ri-add-line"></i></button></div></div>
+    <div style="display:grid;justify-items:end;gap:10px"><strong data-field="lineTotal"></strong><button type="button" class="icon-btn" aria-label="Remove item"><i class="ri-delete-bin-6-line"></i></button></div>
+  </div>
+</template>
+<section class="section-sm"><div class="container">
+  <div class="section-head"><div><span class="eyebrow">Keep browsing</span><h2 class="reveal">You may also like</h2></div></div>
+  <div class="product-grid " id="cartRelated" data-slot="products" aria-live="polite"><div class="product-card is-skeleton" aria-hidden="true"><div class="pc-media"></div><div class="pc-body"><div class="sk sk-line w-40"></div><div class="sk sk-line lg w-90"></div><div class="sk sk-line lg w-50"></div></div></div><div class="product-card is-skeleton" aria-hidden="true"><div class="pc-media"></div><div class="pc-body"><div class="sk sk-line w-40"></div><div class="sk sk-line lg w-90"></div><div class="sk sk-line lg w-50"></div></div></div><div class="product-card is-skeleton" aria-hidden="true"><div class="pc-media"></div><div class="pc-body"><div class="sk sk-line w-40"></div><div class="sk sk-line lg w-90"></div><div class="sk sk-line lg w-50"></div></div></div><div class="product-card is-skeleton" aria-hidden="true"><div class="pc-media"></div><div class="pc-body"><div class="sk sk-line w-40"></div><div class="sk sk-line lg w-90"></div><div class="sk sk-line lg w-50"></div></div></div></div>
+</div></section>
+<template id="tpl-product-card">
+  <a class="product-card" data-field="href" href="product.html">
+    <div class="pc-media">
+      <div class="pc-badges"><span class="pc-badge dark" data-field="badge"></span></div>
+      <img data-field="image" alt="" loading="lazy">
+      <span class="pc-quick"><i class="ri-eye-line"></i> View product</span>
+    </div>
+    <div class="pc-body">
+      <span class="pc-store" data-field="store"></span>
+      <h3 class="pc-title" data-field="title"></h3>
+      <div class="pc-foot"><div class="pc-price"><span data-field="price"></span><del data-field="oldPrice"></del></div><span class="pc-rating"><i class="ri-star-fill"></i><span data-field="rating"></span></span></div>
+    </div>
+  </a>
+</template>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo" aria-label="Vendora home"><span class="logo-mark">V</span>Vendora</a><p>A marketplace for independent sellers and the people who shop with them.</p>
+        <div class="socials"><a href="#" aria-label="Facebook"><i class="ri-facebook-fill"></i></a><a href="#" aria-label="Instagram"><i class="ri-instagram-line"></i></a><a href="#" aria-label="X"><i class="ri-twitter-x-line"></i></a><a href="#" aria-label="YouTube"><i class="ri-youtube-fill"></i></a></div>
+      </div>
+      <div><h5>Shop</h5><ul><li><a class="link-u" href="shop.html">All products</a></li><li><a class="link-u" href="categories.html">Categories</a></li><li><a class="link-u" href="search.html">Search</a></li><li><a class="link-u" href="wishlist.html">Wishlist</a></li></ul></div>
+      <div><h5>Account</h5><ul><li><a class="link-u" href="signin.html">Sign in</a></li><li><a class="link-u" href="signup.html">Create account</a></li><li><a class="link-u" href="orders.html">My orders</a></li><li><a class="link-u" href="profile.html">Profile</a></li></ul></div>
+      <div><h5>Sell</h5><ul><li><a class="link-u" href="seller-signup.html">Become a seller</a></li><li><a class="link-u" href="seller-signin.html">Seller centre</a></li><li><a class="link-u" href="admin-signin.html">Admin</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a class="link-u" href="faq.html">Help centre</a></li><li><a class="link-u" href="contact.html">Contact us</a></li><li><a class="link-u" href="return-policy.html">Returns &amp; refunds</a></li><li><a class="link-u" href="terms.html">Terms</a></li><li><a class="link-u" href="privacy.html">Privacy</a></li></ul></div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">Vendora</div>
+    <div class="footer-bottom"><p>&copy; <span data-year>2026</span> Vendora. All rights reserved.</p><nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="return-policy.html">Returns</a></nav></div>
+  </div>
+</footer>
+<div class="overlay"></div>
+<button class="to-top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+
+<script src="assets/Front%20End/js/main.js"></script>
+<script src="assets/Front%20End/js/motion.js"></script>
+<script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+</body>
+</html>
