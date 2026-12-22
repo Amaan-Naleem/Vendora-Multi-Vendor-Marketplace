@@ -16,6 +16,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import model.Mail;
 import model.Util;
 import org.hibernate.Session;
@@ -79,6 +80,9 @@ public class signUpServlet extends HttpServlet {
             s.beginTransaction().commit();
 
             model.VerificationMail.sendAsync(Email, firstName, verificationCOde);
+
+            HttpSession ses = request.getSession();
+            ses.setAttribute("email", Email);
 
             responseObject.addProperty("status", true);
         }

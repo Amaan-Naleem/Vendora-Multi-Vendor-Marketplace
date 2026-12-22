@@ -22,16 +22,16 @@
   </aside>
   <section class="auth-form-wrap">
     <div class="auth-top"><a href="index.html" class="back"><i class="ri-arrow-left-line"></i> Back to store</a><a href="index.html" class="logo"><span class="logo-mark">V</span>Vendora</a></div>
-    <form class="auth-form" id="verifyForm" action="verifyAccount" method="POST" novalidate>
+    <form class="auth-form" id="verifyForm" onsubmit="return false;" novalidate>
   <div class="success-icon" style="width:84px;height:84px;font-size:40px;margin:0 0 22px"><i class="ri-mail-check-line"></i></div>
   <h1>Verify your email</h1>
   <p>We've sent a 6-digit verification code to <strong id="verifyEmail" style="color:var(--ink)">your email</strong>. Enter it below to activate your account.</p>
   <label class="option-label">Verification code</label>
-  <div class="code-inputs" id="otpBox"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit"></div>
+  <div class="code-inputs" id="otpBox"><input type="text" id="code1" inputmode="numeric" maxlength="1" aria-label="Digit 1"><input type="text" id="code2" inputmode="numeric" maxlength="1" aria-label="Digit 2"><input type="text" id="code3" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input type="text" id="code4" inputmode="numeric" maxlength="1" aria-label="Digit 4"><input type="text" id="code5" inputmode="numeric" maxlength="1" aria-label="Digit 5"><input type="text" id="code6" inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
   <small class="field-error" id="otpError" style="margin:-10px 0 16px">Enter the 6-digit code</small>
   <input type="hidden" name="email" id="emailField">
   <input type="hidden" name="code" id="codeField">
-  <button type="submit" class="btn btn-primary btn-lg btn-block" id="verifyBtn"><i class="ri-shield-check-line"></i> Verify account</button>
+  <button type="submit" class="btn btn-primary btn-lg btn-block" id="verifyBtn" onclick="verifyAccount();"><i class="ri-shield-check-line"></i> Verify account</button>
   <p class="auth-switch">Didn't get the code? <a href="#" id="resendLink">Resend code</a> <span class="muted" id="resendTimer"></span></p>
   <div class="auth-note"><i class="ri-information-line"></i><span>Check your spam folder if you can't find the email. The code expires in 15 minutes.</span></div>
   <p class="auth-switch"><a href="signin.html"><i class="ri-arrow-left-line"></i> Back to sign in</a></p>
@@ -57,8 +57,6 @@
       return;
     }
     document.getElementById('codeField').value = code;
-    var btn = document.getElementById('verifyBtn');
-    btn.innerHTML = '<i class="ri-loader-4-line spin"></i> Verifying…';
   });
   inputs.forEach(function (i) {
     i.addEventListener('input', function () {
@@ -93,5 +91,6 @@
 <script src="assets/Front%20End/js/main.js"></script>
 <script src="assets/Front%20End/js/motion.js"></script>
 <script type="module" src="assets/Front%20End/js/scene3d.js"></script>
+<script src="assets/Back End/verifyAccount.js"></script>
 </body>
 </html>
